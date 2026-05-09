@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - LocaMatik</title>
+  <link rel="stylesheet" href="css/admin.css">
+
+</head>
+
+<a href="index.html" ><img src="/image/Log-removebg-preview.png" height="50"></a>
+<body>
+  <h1>📊 Tableau de bord - Admin</h1>
+  <section>
+    <h2>Réservations</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Client</th>
+          <th>Produit</th>
+          <th>Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="reservationsTable">
+      </tbody>
+    </table>
+  </section>
+  
+  <section>
+    <h2>Messages reçus</h2>
+    <div id="contact-messages"></div>
+  </section>
+
+  <script>
+    function loadReservations() {
+      let reservations = JSON.parse(localStorage.getItem("reservations") || "[]");
+      let table = document.getElementById("reservationsTable");
+      table.innerHTML = "";
+      reservations.forEach((r, index) => {
+        let row = `<tr>
+          <td>${r.client}</td>
+          <td>${r.produit}</td>
+          <td>${r.date}</td>
+          <td><button onclick="deleteReservation(${index})">Supprimer</button></td>
+        </tr>`;
+        table.innerHTML += row;
+      });
+    }
+    function deleteReservation(index) {
+      let reservations = JSON.parse(localStorage.getItem("reservations") || "[]");
+      reservations.splice(index, 1);
+      localStorage.setItem("reservations", JSON.stringify(reservations));
+      loadReservations();
+    }
+    function loadContacts() {
+      let contacts = JSON.parse(localStorage.getItem('contacts') || '[]');
+      let html = "<ul>";
+      contacts.forEach(function(c) {
+        html += `<li><strong>${c.nom}</strong> (${c.email})<br>
+        <em>${c.date}</em><br>
+        ${c.message}</li><hr>`;
+      });
+      html += "</ul>";
+      document.getElementById("contact-messages").innerHTML = html;
+    }
+    loadReservations();
+    loadContacts();
+  </script>
+
+  <section>
+    <h2>Facture Client:</h2>
+    <img src="/image/Facture LocaMatik.png" alt="">
+    <img src="image/signature numérique .png" alt="">
+  </section>
+  
+</body>
+</html>
+

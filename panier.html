@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Votre Panier - LocaMatik</title>
+  <link rel="stylesheet" href="css/panier.css">
+</head>
+<body>
+
+<header>
+  <a href="index.html"><img src="image/Log-removebg-preview.png" height="50"></a>
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="index.html#catalogue">Catalogue</a>
+    <a href="admin.html">Admin</a>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h1>🛒 Votre panier</h1>
+    <div id="cart-list"></div>
+    <div id="empty" class="empty" style="display:none;">Votre panier est vide.</div>
+  </div>
+
+  <div class="card summary">
+    <h2>Résumé</h2>
+    <div class="line"><span>Sous-total</span><span id="subtotal">0€</span></div>
+    <div class="line"><span>Livraison</span><span id="shipping">0€</span></div>
+    <div class="line total"><span>Total</span><span id="total">0€</span></div>
+  </div>
+</div>
+
+<button onclick="goToCheckout()" style="width:100%; padding:15px; background:#006d1b; color:white; border:none; border-radius:8px; margin-top:20px; cursor:pointer; font-weight:bold;">
+  Passer à la caisse
+</button>
+
+<script>
+function goToCheckout() {
+  let panier = JSON.parse(localStorage.getItem("panier") || "[]");
+  if (panier.length === 0) {
+    alert("Votre panier est vide !");
+    return;
+  }
+  window.location.href = "checkout.html";
+}
+</script>
+
+<footer>
+  <p>&copy; 2026 LocaMatik - Location de Matériel Informatique</p>
+</footer>
+
+<script>
+function displayCart() {
+  let panier = JSON.parse(localStorage.getItem("panier") || "[]");
+  let cartList = document.getElementById("cart-list");
+  let subtotal = 0;
+
+  if (panier.length === 0) {
+    document.getElementById("empty").style.display = "block";
+    cartList.innerHTML = "";
+  } else {
+    document.getElementById("empty").style.display = "none";
+    cartList.innerHTML = panier.map((item, index) => {
+      subtotal += item.prix;
+      return `
+        <div class="item">
+          <img src="${item.image}" alt="${item.nom}" style="width:80px; border-radius:8px;">
+          <div class="meta">
+            <h3>${item.nom}</h3>
+            <p>${item.prix}€/mois</p>
+            <button class="remove" onclick="removeItem(${index})" style="color:red; cursor:pointer; background:none; border:none;">Supprimer</button>
+          </div>
+        </div>`;
+    }).join('');
+  }
+  
+  document.getElementById("subtotal").innerText = subtotal + "€";
+  document.getElementById("total").innerText = subtotal + "€";
+}
+
+function removeItem(index) {
+  let panier = JSON.parse(localStorage.getItem("panier") || "[]");
+  panier.splice(index, 1);
+  localStorage.setItem("panier", JSON.stringify(panier));
+  displayCart();
+}
+
+window.onload = displayCart;
+</script>
+</body>
+</html>

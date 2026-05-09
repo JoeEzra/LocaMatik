@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paiement Sécurisé - LocaMatik</title>
+  <link rel="stylesheet" href="css/panier.css">
+  <style>
+    .container-checkout { max-width: 600px; margin: 40px auto; padding: 20px; }
+    .form-group { margin-bottom: 15px; }
+    label { display: block; margin-bottom: 5px; font-weight: bold; color: #333; }
+    input { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
+    input:focus { border-color: #006d1b; outline: none; box-shadow: 0 0 5px rgba(0,109,27,0.2); }
+    .pay-btn { 
+      width: 100%; padding: 15px; background: linear-gradient(135deg, #001e69 0%, #006d1b 100%); 
+      color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 1.1rem; font-weight: bold; margin-top: 10px;
+    }
+    .pay-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .card-row { display: flex; gap: 15px; }
+    .summary-box { background: #f9f9f9; padding: 15px; border-radius: 8px; border-left: 5px solid #f39c12; margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="index.html"><img src="image/Log-removebg-preview.png" height="50" alt="Logo"></a>
+  <nav>
+    <a href="panier.html">← Retour au panier</a>
+  </nav>
+</header>
+
+<div class="container-checkout">
+  <div class="card">
+    <h1>Finaliser ma réservation</h1>
+    
+    <div class="summary-box">
+      <p id="order-summary">Calcul du total...</p>
+    </div>
+
+    <form id="payment-form">
+      <h3>1. Informations de livraison</h3>
+      <div class="form-group">
+        <label>Nom du client</label>
+        <input type="text" id="client-name" placeholder="Ex: Jean Dupont" required>
+      </div>
+      <div class="form-group">
+        <label>Adresse de livraison</label>
+        <input type="text" id="client-address" placeholder="N°, Rue, Ville" required>
+      </div>
+
+      <h3>2. Paiement par carte</h3>
+      <div class="form-group">
+        <label>Numéro de carte</label>
+        <input type="text" id="card-number" placeholder="1234 5678 1234 5678" 
+               pattern="\d{16}" maxlength="16" title="Veuillez saisir les 16 chiffres de votre carte" required>
+      </div>
+      
+      <div class="card-row">
+        <div class="form-group" style="flex: 2;">
+          <label>Expiration (MM/AA)</label>
+          <input type="text" id="card-date" placeholder="MM/AA" 
+                 pattern="\d{2}/\d{2}" maxlength="5" title="Format attendu : MM/AA" required>
+        </div>
+        <div class="form-group" style="flex: 1;">
+          <label>CVV</label>
+          <input type="text" id="card-cvv" placeholder="123" 
+                 pattern="\d{3}" maxlength="3" title="Les 3 chiffres au dos" required>
+        </div>
+      </div>
+
+      <button type="submit" class="pay-btn">Confirmer et payer</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  // 1. Afficher le total au chargement
+  window.onload = () => {
+    let panier = JSON.parse(localStorage.getItem("panier") || "[]");
+    let total = panier.reduce((sum, item) => sum + item.prix, 0);
+    document.getElementById('order-summary').innerText = "Montant total de la location : " + total + "€ / mois";
+  };
+
+  // 2. Auto-formatage de la date (ajoute le / automatiquement)
+  document.getElementById('card-date').addEventListener('input', function (e) {
+    let value = e.target.value.replace(/\D/g, '');
+    if (value.length > 2) {
+      e.target.value = value.substring(0, 2) + '/' + value.substring(2, 4);
+    } else {
+      e.target.value = value;
+    }
+  });
+
+  // 3. Gestion de la validation finale
+  document.getElementById('payment-form').onsubmit = (e) => {
+    e.preventDefault();
+    
+    // Récupération des valeurs
+    const clientName = document.getElementById('client-name').value;
+    const cardNumber = document.getElementById('card-number').value;
+    const cardCvv = document.getElementById('card-cvv').value;
+    const cardDate = document.getElementById('card-date').value;
+
+    // Sécurité supplémentaire JS
+    if (cardNumber.length !== 16) { alert("Le numéro de carte est incomplet (16 chiffres requis)."); return; }
+    if (cardCvv.length !== 3) { alert("Le code CVV doit comporter 3 chiffres."); return; }
+    if (cardDate.length !== 5) { alert("La date d'expiration est incomplète."); return; }
+
+    // --- ENREGISTREMENT VERS L'ADMIN ---
+    let panier = JSON.parse(localStorage.getItem("panier") || "[]");
+    let reservations = JSON.parse(localStorage.getItem("reservations") || "[]");
+    
+    // On ajoute chaque article du panier dans la base des réservations de l'admin
+    panier.forEach(item => {
+      reservations.push({
+        client: clientName,
+        produit: item.nom,
+        date: new Date().toLocaleDateString('fr-FR')
+      });
+    });
+
+    // Sauvegarde et nettoyage
+    localStorage.setItem("reservations", JSON.stringify(reservations));
+    localStorage.removeItem("panier");
+
+    alert("Paiement validé ! Votre commande a été transmise à LocaMatik.");
+    window.location.href = "index.html";
+  };
+</script>
+
+</body>
+</html>

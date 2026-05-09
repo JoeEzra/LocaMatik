@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LocaMatik - Location professionnelle de matériel informatique (ordinateurs, vidéoprojecteurs, serveurs) partout en France.">
+  <title>LocaMatik - Location de Matériel Informatique</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/index.css">
+ 
+
+</head>
+<body>
+
+<header>
+  <a href="index.html"><img src="image/Log-removebg-preview.png" height="50"></a>
+  <nav>
+  <a href="#accueil">Accueil</a>
+  <a href="#catalogue">Catalogue</a>
+  <a href="#avis">Avis</a>
+  <a href="#contact">Contact</a>
+  <a href="propos.html">À propos</a>
+  <a href="panier.html">Panier</a>
+  <a href="admin.html">Admin</a>
+</nav>
+</header>
+
+<section id="accueil" class="hero">
+  <h2>Louez votre matériel informatique simplement</h2>
+  <p>Louez l'innovation, maîtrisez vos coûts.</p>
+  <a href="#catalogue" class="btn-main">Découvrir nos offres</a>
+</section>
+
+<section id="catalogue">
+  <h2>Notre Catalogue</h2>
+  <div class="catalogue">
+    <div class="card">
+      <img src="image/Macbook.webp">
+      <h3>MacBook</h3>
+      <p>Dès 80€/mois</p>
+      <button onclick="addToCart('MacBook', 80, 'https://www.lesdecideurs.fr/sites/default/files/styles/gallery_image/public/products/images/7550f76e47220bde4c4f40f540ba663d.jpg.webp?itok=pQ4JvnRc')">Réserver</button>
+    </div>
+
+
+    <div class="card">
+      <img src="image/vide╠üoprojecteur.jpeg">
+      <h3>Vidéoprojecteur</h3>
+      <p>Dès 20€/mois</p>
+      <button onclick="addToCart('Vidéoprojecteur', 80, 'https://www.lesdecideurs.fr/sites/default/files/styles/gallery_image/public/products/images/7550f76e47220bde4c4f40f540ba663d.jpg.webp?itok=pQ4JvnRc')">Réserver</button>
+    </div>
+
+
+    <div class="card">
+      <img src="image/serveurs-reseau-isoles_98292-6502.avif">
+      <h3>Serveur</h3>
+      <p>Dès 350€/mois</p>
+      <button onclick="addToCart('Serveur', 80, 'https://www.lesdecideurs.fr/sites/default/files/styles/gallery_image/public/products/images/7550f76e47220bde4c4f40f540ba663d.jpg.webp?itok=pQ4JvnRc')">Réserver</button>
+    </div>
+
+
+    <div class="card">
+      <img src="image/pc-tour-lenovo-v50t-ecran-27-gaming-gtx-1650-i5-10400-16go-ram-ssd-480go-w11.jpg">
+      <h3>Ordinateur fixe</h3>
+      <p>Dès 100€/mois</p>
+      <button onclick="addToCart('Ordinateur fixe', 80, 'https://www.lesdecideurs.fr/sites/default/files/styles/gallery_image/public/products/images/7550f76e47220bde4c4f40f540ba663d.jpg.webp?itok=pQ4JvnRc')">Réserver</button>
+    </div>
+
+
+    <div class="card">
+      <img src="image/iphone.jpg">
+      <h3>Iphone</h3>
+      <p>Dès 40€/mois</p>
+      <button onclick="addToCart('Iphone', 80, 'https://www.lesdecideurs.fr/sites/default/files/styles/gallery_image/public/products/images/7550f76e47220bde4c4f40f540ba663d.jpg.webp?itok=pQ4JvnRc')">Réserver</button>
+    </div>
+
+
+    <div class="card">
+      <img src="image/Samsung.avif">
+      <h3>Samsung</h3>
+      <p>Dès 40€/mois</p>
+      <button onclick="addToCart('Samsung', 80, 'https://www.lesdecideurs.fr/sites/default/files/styles/gallery_image/public/products/images/7550f76e47220bde4c4f40f540ba663d.jpg.webp?itok=pQ4JvnRc')">Réserver</button>
+    </div>
+
+
+        <div class="card">
+      <img src="image/Ipad.jpg">
+      <h3>Ipad</h3>
+      <p>Dès 45€/mois</p>
+      <button onclick="addToCart('Ipad', 80, 'https://www.lesdecideurs.fr/sites/default/files/styles/gallery_image/public/products/images/7550f76e47220bde4c4f40f540ba663d.jpg.webp?itok=pQ4JvnRc')">Réserver</button>
+    </div>
+
+    
+    <div class="card">
+      <img src="image/GaxlaxyPad.jpg">
+      <h3>Galaxy Tab</h3>
+      <p>Dès 45€/mois</p>
+      <button onclick="addToCart('Galaxy Tab', 80, 'https://www.lesdecideurs.fr/sites/default/files/styles/gallery_image/public/products/images/7550f76e47220bde4c4f40f540ba663d.jpg.webp?itok=pQ4JvnRc')">Réserver</button>
+    </div>
+
+  </div>
+</section>
+
+<section class="avis" id="avis"> 
+  <h3>Avis de nos clients</h3>
+  <div class="avis-list">
+    <div class="avis-item">
+      <strong>Marie T. :</strong> «Service rapide et matériel impeccable, je recommande fortement !» ★★★★★
+    </div>
+
+    <div class="avis-item">
+      <strong>Yassine L. :</strong> «Réservation simple et prix attractifs, parfait pour mon entreprise.» ★★★★★★
+    </div>
+
+    <div class="avis-item">
+      <strong>Céline F. :</strong> «J’ai loué un serveur pour un projet pro, tout était nickel mais la livraison est un peu long.» ★★★★☆
+    </div>
+    
+  </div>
+</section>
+
+<section id="contact">
+    <h2>Contactez-nous</h2>
+    <form onsubmit="validateForm(event)" aria-label="Formulaire de contact">
+      <input type="text" id="nom" name="nom" placeholder="Votre nom" required>
+      <input type="email" id="email" name="email" placeholder="Votre email" required>
+      <textarea id="message" name="message" placeholder="Votre message" required></textarea>
+      <button type="submit">Envoyer</button>
+      <div id="error-message"></div>
+    </form>
+  </section>
+
+<footer>
+  <p>&copy; 2026 LocaMatik - Location de Matériel Informatique</p>
+</footer>
+
+<script>
+function addToCart(nom, prix, image) {
+  let panier = JSON.parse(localStorage.getItem("panier") || "[]");
+  panier.push({ nom, prix, image });
+  localStorage.setItem("panier", JSON.stringify(panier));
+  alert(nom + " a été ajouté au panier !");
+}
+
+function validateForm(event) {
+  event.preventDefault();
+  let nom = document.getElementById("nom").value;
+  let email = document.getElementById("email").value;
+  let message = document.getElementById("message").value;
+  
+  let contacts = JSON.parse(localStorage.getItem("contacts") || "[]");
+  contacts.push({ nom, email, message, date: new Date().toLocaleString() });
+  localStorage.setItem("contacts", JSON.stringify(contacts));
+  
+  alert("Message envoyé avec succès !");
+  event.target.reset();
+}
+
+
+
+</script>
+</body>
+</html>
+
+
+
